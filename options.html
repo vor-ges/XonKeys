@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>XonKeys 設定</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { width: 230px; margin: 0 auto; padding: 8px 12px; font: 13px system-ui, sans-serif; }
+  label { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+  button { min-width: 72px; font: inherit; }
+  small { display: block; opacity: .6; font-size: 11px; }
+  #msg:empty { display: none; }
+  #reset { display: block; margin: 10px 0 0 auto; padding: 0; border: 0; background: none; opacity: .6; cursor: pointer; }
+</style>
+</head>
+<body>
+  <div id="rows"></div>
+  <p id="msg"></p>
+  <button id="reset">初期設定に戻す</button>
+  <script src="defaults.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
