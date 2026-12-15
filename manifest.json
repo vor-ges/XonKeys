@@ -10,5 +10,12 @@
     "matches": ["https://x.com/*", "https://twitter.com/*"],
     "js": ["defaults.js", "content.js"],
     "run_at": "document_start"
-  }]
+  }],
+  "icons": {
+    "16": "icons/XonKeys-16.png",
+    "32": "icons/XonKeys-32.png",
+    "48": "icons/XonKeys-48.png",
+    "128": "icons/XonKeys-128.png",
+    "512": "icons/XonKeys-512.png"
+  }
 }
