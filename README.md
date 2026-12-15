@@ -1,5 +1,7 @@
 # XonKeys
 
+[日本語](README.ja.md)
+
 A browser extension for operating the post under the cursor on X with keyboard shortcuts.
 
 ## Overview
@@ -23,7 +25,8 @@ Keys can be changed from the extension popup (key settings). Shortcuts do not fi
 
 ## Author
 
-vor_ges
+- vor_ges
+- nur_ieren
 
 ## License
 
