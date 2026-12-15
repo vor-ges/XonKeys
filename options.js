@@ -2,14 +2,22 @@ const NAMES = { like: "いいね", reply: "リプ", repost: "リポスト", shar
 // X公式のショートカットがあるキー
 const OFFICIAL = { J: "次のポスト", K: "前のポスト", L: "いいね", R: "リプ", T: "リポスト", S: "シェア",
   B: "ブクマ", U: "ミュート", X: "ブロック", N: "新規ポスト", O: "画像を開く", M: "動画のミュート等",
-  I: "DM", G: "画面移動" };
+  I: "DM", G: "画面移動", "/": "検索", ".": "新着を読み込む", Space: "スクロール", Enter: "ポストを開く" };
+
+// キー表示名（記号キーなど）
+const SPECIAL = { Backspace: "BS", Delete: "Del", Space: "Space", Enter: "Enter", Slash: "/", Period: ".",
+  Comma: ",", Semicolon: ";", Quote: "'", Backquote: "`", Minus: "-", Equal: "=", BracketLeft: "[",
+  BracketRight: "]", Backslash: "\\", IntlYen: "¥", IntlRo: "_", ArrowUp: "↑", ArrowDown: "↓",
+  ArrowLeft: "←", ArrowRight: "→", NumpadAdd: "Num+", NumpadEnter: "NumEnter" };
+// 割り当てに使えないキー
+const BLOCKED = /^(Escape|Tab|CapsLock|ContextMenu|Shift|Control|Alt|Meta|OS)/;
 const msg = document.getElementById("msg");
 const rows = document.getElementById("rows");
 let keys = { ...DEFAULT_KEYS };
 let editing = null;
 const down = new Set(), combo = new Set();
 
-const label = v => v.split("+").map(c => c.replace(/^(Key|Digit)/, "")).join(" + ");
+const label = v => v.split("+").map(c => SPECIAL[c] || c.replace(/^Key|^Digit/, "").replace(/^Numpad/, "Num")).join(" + ");
 const norm = v => v.split("+").sort().join("+");
 
 function render() {
@@ -42,7 +50,7 @@ addEventListener("keydown", e => {
   if (!editing) return;
   e.preventDefault();
   if (e.code === "Escape") { editing = null; return render(); }
-  if (!/^(Key|Digit|Numpad|F\d)/.test(e.code)) return;
+  if (!e.code || BLOCKED.test(e.code)) return;
   down.add(e.code);
   combo.add(e.code);
 });

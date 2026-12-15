@@ -27,7 +27,7 @@
     if (e.ctrlKey || e.metaKey || e.altKey || isTyping(e.target)) return;
     if (!Object.values(keys).some(v => v.split("+").includes(e.code))) return;
     if (down.has(e.code)) return swallow(e); // 長押しの連打を無視
-    const post = target || document.querySelector(CONFIRM) || hoveredPost();
+    const post = target || document.querySelector(CONFIRM) || copyItem() || hoveredPost();
     if (!post) return;
     swallow(e);
     target = post;
@@ -53,6 +53,9 @@
   addEventListener("blur", reset);
 
   const CONFIRM = '[data-testid="retweetConfirm"], [data-testid="unretweetConfirm"]';
+  // シェアメニュー内の「リンクをコピー」
+  const copyItem = () =>
+    [...document.querySelectorAll('[role="menuitem"]')].find(el => /copy link|リンクをコピー/i.test(el.textContent));
   const click = (root, selector) => root.querySelector(selector)?.click();
 
   function waitFor(selector) {
@@ -72,6 +75,8 @@
       case "reply": click(post, '[data-testid="reply"]'); break;
       case "bookmark": click(post, '[data-testid="bookmark"], [data-testid="removeBookmark"]'); break;
       case "share": {
+        const copy = copyItem();
+        if (copy) { copy.click(); break; }       // 2回目：リンクをコピー
         const menus = [...post.querySelectorAll('[role="group"] button[aria-haspopup="menu"]:not([data-testid="retweet"]):not([data-testid="unretweet"])')];
         (menus.find(b => /share|共有/i.test(b.getAttribute("aria-label"))) || menus.pop())?.click();
         break;
