@@ -7,7 +7,7 @@ A browser extension for operating the post under the cursor on X with keyboard s
 ## Overview
 
 - **Platform:** Chromium-based browsers supporting Manifest V3
-- **Version:** 1.2.0
+- **Version:** 1.4.0
 - **Supported Websites:** `x.com`, `twitter.com`
 
 ## Default keys
